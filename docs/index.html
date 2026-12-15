@@ -9,8 +9,8 @@ description: Bootstrap a portable, reviewable AI workspace for software reposito
     <p class="eyebrow">Open source AI workspace infrastructure</p>
     <h1>Define your AI workspace once.</h1>
     <p class="hero-support">
-      agenv gives teams one calm, reviewable place to manage Codex, Copilot,
-      Claude, MCP, Cursor, and Windsurf setup.
+      Generate instructions, reusable Agent Skills and MCP configuration
+      for the AI tools your team uses.
     </p>
     <p class="lede">
       Scan the repo, create <code>ai-workspace.json</code>, and generate the
@@ -40,7 +40,7 @@ description: Bootstrap a portable, reviewable AI workspace for software reposito
     <div class="meta-strip">
       <span>Works for <strong>7 project types</strong> including <strong>library</strong>, <strong>cli-tool</strong>, and <strong>mobile</strong></span>
       <span>Open source, <strong>MIT licensed</strong>, CLI-first</span>
-      <span>Protects manual edits unless you <strong>force</strong></span>
+      <span>Preview files with <strong>agenv diff --explain</strong></span>
     </div>
   </div>
 
@@ -58,10 +58,13 @@ description: Bootstrap a portable, reviewable AI workspace for software reposito
       </div>
       <div class="console-grid">
         <div class="console-block">
-          <p class="block-label">setup in under a minute</p>
+          <p class="block-label">new project · Node.js 24 recommended</p>
           <pre><code>$ {{ site.install_command }}
 $ agenv init --yes
-$ agenv generate</code></pre>
+$ agenv diff --explain
+$ agenv generate
+$ agenv doctor
+$ agenv diff</code></pre>
         </div>
 
         <div class="console-block">
@@ -294,15 +297,15 @@ $ agenv generate</code></pre>
     <article class="pill-card">
       <h3>Copilot instructions</h3>
       <p>
-        Repo-level guidance generated from the same workspace decisions used
-        everywhere else.
+        Codex and Copilot share <code>.agents/skills</code>. Start a new project with
+        <code>agenv init --yes --setup-mode skills</code> and run <code>agenv generate</code>.
       </p>
     </article>
     <article class="pill-card">
       <h3>Claude workspace files</h3>
       <p>
-        Shared Claude setup can be generated without treating it like an
-        unrelated sidecar system.
+        Claude Code reads <code>.claude/CLAUDE.md</code> and gets matching
+        Agent Skills in <code>.claude/skills</code> when enabled.
       </p>
     </article>
     <article class="pill-card">
@@ -343,8 +346,8 @@ $ agenv generate</code></pre>
     <article class="pill-card">
       <h3>Safe by default</h3>
       <p>
-        Manual edits stay protected unless you explicitly ask agenv to overwrite
-        them.
+        Preview changes with <code>agenv diff --explain</code>. Check
+        <code>.agenv-backups/</code> for files replaced by generation.
       </p>
     </article>
     <article class="pill-card">

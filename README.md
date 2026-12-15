@@ -4,24 +4,40 @@
 [![CI](https://github.com/samuelyoo/agenv/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelyoo/agenv/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/agenv-cli.svg)](LICENSE)
 
-The portable AI-workspace control plane for software repositories. Define one reviewable `ai-workspace.json`, then generate native instructions for Codex, GitHub Copilot, Claude Code, Cursor, Windsurf, and MCP clients.
-
-agenv supports seven project types, seven languages, and eighteen frameworks. It can also import existing agent configuration, manage reusable packs, audit workspace safety, and explain planned changes.
+Generate project instructions, Agent Skills and MCP configuration from one reviewable `ai-workspace.json`. Use the same conventions in Codex, GitHub Copilot, Claude Code, Cursor and Windsurf.
 
 ## Quick start
 
-Requires Node.js 20 or newer.
+Use Node.js 24, or a compatible version (`^20.17.0 || ^22.13.0 || >=23.5.0`). In a new project, run the following commands.
 
 ```bash
-npm install -g agenv-cli
-
-cd your-project
+npm install -g agenv-cli@3
+agenv --version
 agenv init --yes
+agenv diff --explain
+agenv generate
+agenv doctor
+agenv diff
+```
+
+Check the detected project type in `ai-workspace.json` before generation. After generation, expect zero creates and updates. Review any skipped files. Keep a clean working tree since agenv can replace generated files and configuration. Replacements made by `generate` are backed up in `.agenv-backups/`.
+
+**Upgrading from 2.x?** Keep your existing manifest. Run `agenv import` to inspect existing files, then review `agenv diff --explain` before running `agenv generate`. Claude instructions moved to `.claude/CLAUDE.md` and MCP configuration now uses host-specific paths. Review [the migration notes](https://github.com/samuelyoo/agenv/blob/main/doc/release-readiness.md#2x-to-30-migration) before removing any legacy files.
+
+## Reuse Agent Skills across projects
+
+For a new API project, use this setup instead of the default initialization above.
+
+```bash
+agenv init --yes --project-type api-service --setup-mode skills --targets codex,copilot,claude
+agenv diff --explain
 agenv generate
 agenv doctor
 ```
 
-`agenv init` inspects the repository and creates the canonical manifest. Generated files carry ownership metadata, hand-edited files are protected unless `--force` is used, and replacements are backed up in `.agenv-backups/`.
+Codex and Copilot share `.agents/skills/design-api-endpoints/SKILL.md`. Claude Code gets the same instructions in `.claude/skills/design-api-endpoints/SKILL.md`. Each skill includes when to use it, a workflow, deliverables and the project's coding conventions.
+
+Run the same setup in a second API repository to generate skills for its own stack. In a project with a manifest, set `generated.skills` to `true` and `setup.mode` to `"skills"` or `"full"`, then preview and regenerate. Commit the shared skill directories with your code. Keep local settings and backups out of version control.
 
 ## Commands
 
@@ -55,6 +71,7 @@ Repository inspection reads the matching dependency files, including `package.js
 | Platform | Native output |
 | --- | --- |
 | Codex | `AGENTS.md` |
+| Codex and GitHub Copilot skills | `.agents/skills/<name>/SKILL.md` |
 | GitHub Copilot | `.github/copilot-instructions.md` |
 | Claude Code | `.claude/CLAUDE.md`, `.claude/skills/<name>/SKILL.md`, `.claude/agents/<name>.md`, `.claude/settings.local.json` |
 | Cursor | `.cursor/rules/*.mdc` and `.cursor/mcp.json` when MCP is enabled |
@@ -63,7 +80,7 @@ Repository inspection reads the matching dependency files, including `package.js
 | MCP for Codex | `.codex/config.toml` |
 | MCP for VS Code/Copilot | `.vscode/mcp.json` |
 
-Claude skills and agents include the frontmatter their discovery systems require. Cursor and Windsurf rules use language-specific source globs rather than assuming TypeScript.
+Agent Skills and Claude agents include the frontmatter their discovery systems require. Cursor and Windsurf rules use language-specific source globs rather than assuming TypeScript.
 
 ## MCP presets
 

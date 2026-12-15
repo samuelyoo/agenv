@@ -4,7 +4,7 @@ import type { DetectorResult, ImportFinding } from "../index.js";
 
 const FRAMEWORK_PATTERNS: Array<{ pattern: RegExp; value: string }> = [
   { pattern: /next\.?js/i, value: "nextjs" },
-  { pattern: /vite/i, value: "vite-react" },
+  { pattern: /\bvite\b/i, value: "vite-react" },
   { pattern: /fastify/i, value: "fastify" },
   { pattern: /\bhono\b/i, value: "hono" },
   { pattern: /\bexpress\b/i, value: "express" },

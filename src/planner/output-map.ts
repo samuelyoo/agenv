@@ -16,7 +16,7 @@ export type OutputMapEntry = {
   purpose: string;
   generated: boolean;
   trustSensitive: boolean;
-  applies: (manifest: Manifest) => boolean;
+  applies: (manifest: Manifest, targets?: AdapterTarget[]) => boolean;
 };
 
 const SKILLS_BY_TYPE: Record<ProjectType, string[]> = {
@@ -144,6 +144,27 @@ export function getPromptPacksForType(type: ProjectType): string[] {
 // Backward-compat export: flat list used when project type is unknown (e.g. prompt index without type context)
 export const PROMPT_PACKS = getPromptPacksForType("dashboard");
 
+function skillEntries(
+  target: PlanTarget,
+  root: string,
+  hosts: AdapterTarget[],
+): OutputMapEntry[] {
+  const names = new Set(Object.values(SKILLS_BY_TYPE).flat());
+  return Array.from(names, (name) => ({
+    target,
+    path: `${root}/skills/${name}/SKILL.md`,
+    layer: "skills-agents",
+    scope: "shared",
+    purpose: `${hosts.join("/")} skill: ${name}`,
+    generated: true,
+    trustSensitive: false,
+    applies: (manifest, selected) =>
+      manifest.generated.skills &&
+      hosts.some((host) => manifest.targets[host] && (!selected?.length || selected.includes(host))) &&
+      getSkillsForType(manifest.project.type).includes(name),
+  }));
+}
+
 export const OUTPUT_MAP: OutputMapEntry[] = [
   {
     target: "shared",
@@ -240,22 +261,8 @@ export const OUTPUT_MAP: OutputMapEntry[] = [
     trustSensitive: false,
     applies: (manifest) => manifest.targets.claude,
   },
-  ...Object.values(SKILLS_BY_TYPE)
-    .flat()
-    .filter((v, i, a) => a.indexOf(v) === i)
-    .map<OutputMapEntry>((skillName) => ({
-      target: "claude",
-      path: `.claude/skills/${skillName}/SKILL.md`,
-      layer: "skills-agents",
-      scope: "shared",
-      purpose: `Claude skill: ${skillName}`,
-      generated: true,
-      trustSensitive: false,
-      applies: (manifest) =>
-        manifest.targets.claude &&
-        manifest.generated.skills &&
-        getSkillsForType(manifest.project.type).includes(skillName),
-    })),
+  ...skillEntries("shared", ".agents", ["codex", "copilot"]),
+  ...skillEntries("claude", ".claude", ["claude"]),
   ...Object.values(AGENTS_BY_TYPE)
     .flat()
     .filter((v, i, a) => a.indexOf(v) === i)

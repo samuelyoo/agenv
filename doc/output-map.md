@@ -6,7 +6,7 @@ This is the path contract for agenv 3.0. The executable source of truth is `src/
 
 - `shared` files are intended for version control.
 - `local` files contain machine-specific choices and should be ignored.
-- `base` contains core configuration, `skills-agents` contains reusable Claude resources, and `prompts` contains task prompts.
+- `base` contains core configuration, `skills-agents` contains Agent Skills and Claude agents, and `prompts` contains task prompts.
 
 ## Shared outputs
 
@@ -28,6 +28,7 @@ This is the path contract for agenv 3.0. The executable source of truth is `src/
 | Codex | `AGENTS.md` | base | shared |
 | GitHub Copilot | `.github/copilot-instructions.md` | base | shared |
 | Claude Code | `.claude/CLAUDE.md` | base | shared |
+| Codex and GitHub Copilot skills | `.agents/skills/<name>/SKILL.md` | skills-agents | shared |
 | Claude Code skills | `.claude/skills/<name>/SKILL.md` | skills-agents | shared |
 | Claude Code agents | `.claude/agents/<name>.md` | skills-agents | shared |
 | Claude Code settings | `.claude/settings.local.json` | base | local |
@@ -60,7 +61,8 @@ MCP output is trust-sensitive but contains no literal secrets. Each renderer use
 ## Planning rules
 
 - `base` mode generates base files only.
-- `skills` adds skills; `agents` and `full` add skills and agents.
+- Explicit `init --yes --setup-mode skills` enables skills, `agents` enables Claude agents, and `full` enables both. Without a mode, both switches default to off.
+- `generated.skills` controls skill output. [Codex](https://developers.openai.com/codex/skills/) and [Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) share one directory when either is selected. [Claude Code](https://code.claude.com/docs/en/skills) gets the same content in its own directory.
 - Prompt files also depend on `generated.prompts`.
 - A recognized generated file may be updated on later runs.
 - An existing, unowned destination is skipped unless `--force` is supplied.

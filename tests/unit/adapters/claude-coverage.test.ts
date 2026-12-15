@@ -26,7 +26,7 @@ describe("Claude skill/agent description coverage", () => {
 
         const plan = buildGenerationPlan(manifest);
         const rendered = renderPlanFiles(manifest, plan);
-        const skillFiles = rendered.filter((f) => f.path.includes("/skills/"));
+        const skillFiles = rendered.filter((f) => f.path.startsWith(".claude/skills/"));
 
         const expectedSkills = getSkillsForType(projectType);
         expect(skillFiles.length).toBe(expectedSkills.length);

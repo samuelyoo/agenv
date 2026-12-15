@@ -58,7 +58,7 @@ export function buildGenerationPlan(
     options.layers && options.layers.length > 0 ? options.layers : modeLayers;
 
   const files = OUTPUT_MAP.filter((entry) => {
-    if (!entry.applies(manifest)) {
+    if (!entry.applies(manifest, options.targets)) {
       return false;
     }
 

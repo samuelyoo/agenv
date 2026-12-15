@@ -45,6 +45,14 @@ type InitOptions = {
 
 const SUPPORTED_PROJECT_TYPES: ProjectType[] = ["dashboard", "web-app", "api-service", "full-stack", "library", "cli-tool", "mobile"];
 
+// Only enable extra files when the user explicitly picks a mode.
+function modeOutputs(mode: SetupMode | undefined) {
+  return {
+    skills: mode === "skills" || mode === "full",
+    agents: mode === "agents" || mode === "full",
+  };
+}
+
 function buildTargetFlags(targets?: string) {
   const selectedTargets = parseCommaList(targets);
 
@@ -98,7 +106,7 @@ export function registerInitCommand(program: Command): void {
     .option("--framework <value>", "override detected framework")
     .option("--language <value>", "override detected language")
     .option("--setup-depth <value>", "recommended, semi-custom, or advanced")
-    .option("--setup-mode <value>", "base, skills, agents, or full")
+    .option("--setup-mode <value>", "base, skills (Agent Skills), agents (Claude), or full (both)")
     .option("--config-scope <value>", "shared, local, or mixed")
     .option("--prompts <value>", "none, starter, master, or pack")
     .action(async (options: InitOptions) => {
@@ -144,6 +152,7 @@ export function registerInitCommand(program: Command): void {
               scope: options.configScope,
             }),
             generated: compactObject({
+              ...modeOutputs(options.setupMode),
               prompts: options.prompts,
             }),
           }),
@@ -166,6 +175,7 @@ export function registerInitCommand(program: Command): void {
             scope: answers.output.scope,
           },
           generated: {
+            ...modeOutputs(answers.setupDepth === "advanced" ? answers.output.mode : undefined),
             prompts: answers.output.prompts,
           },
         });

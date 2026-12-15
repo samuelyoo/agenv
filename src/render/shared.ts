@@ -5,6 +5,7 @@ import type { PlannedFile } from "../planner/build-plan.js";
 import { getPromptPacksForType } from "../planner/output-map.js";
 import type { RenderedFile } from "../adapters/types.js";
 import { describeProjectType } from "../adapters/project-context.js";
+import { renderSkill } from "./skill.js";
 import { PROMPT_TEMPLATE_DEFINITIONS } from "./prompt-templates.js";
 import { getPresetById } from "../mcp/presets.js";
 
@@ -220,6 +221,14 @@ function renderLocalManifest(): string {
 }
 
 export function renderSharedFile(file: PlannedFile, manifest: Manifest): RenderedFile {
+  if (file.path.endsWith("/SKILL.md")) {
+    return {
+      path: file.path,
+      content: renderSkill(file.path, manifest),
+      trustSensitive: file.trustSensitive,
+    };
+  }
+
   switch (file.path) {
     case "ai-workspace.json":
       return {

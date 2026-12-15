@@ -56,6 +56,15 @@ describe("detectCodex", () => {
     expect(fwFinding!.value).toBe("nextjs");
   });
 
+  it.each([
+    ["Testing stack: vitest.", undefined],
+    ["Build with Vite and React.", "vite-react"],
+  ])("distinguishes Vite from Vitest in %s", async (content, expected) => {
+    await writeFile(join(cwd, "AGENTS.md"), content);
+    const result = await detectCodex(cwd);
+    expect(result.findings.find((f) => f.field === "project.framework")?.value).toBe(expected);
+  });
+
   it("detects react framework when no other framework matches", async () => {
     await writeFile(join(cwd, "AGENTS.md"), "# AGENTS\n\nUse React hooks.\n");
     const result = await detectCodex(cwd);

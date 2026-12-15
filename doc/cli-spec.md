@@ -1,6 +1,6 @@
 # CLI specification
 
-This is the public command contract for agenv 3.0. The executable source of truth is `src/cli/index.ts`. The binary requires Node.js 20 or newer and operates on the current directory.
+This is the public command contract for agenv 3.0. The executable source of truth is `src/cli/index.ts`. The binary requires Node.js `^20.17.0 || ^22.13.0 || >=23.5.0` and operates on the current directory.
 
 ## Commands
 
@@ -33,6 +33,8 @@ Every command supports its generated `--help`; the root supports `--version`.
 - Prompts: `none`, `starter`, `master`, `pack`
 
 In non-interactive mode, agenv uses detected framework and language values. A detected backend framework selects `api-service`; an unframed generic repository selects `library`; frontend frameworks select `web-app`, unless `--project-type` overrides the inference.
+
+Use `agenv init --yes --setup-mode skills` in a new repository for project-specific Agent Skills. Codex and Copilot use `.agents/skills` and Claude Code uses `.claude/skills`. Explicit `agents` mode enables Claude agent definitions, and `full` enables both. The default `init --yes` keeps these optional outputs disabled. With an existing manifest, edit `generated.skills` and `generated.agents` directly.
 
 ## Manifest resolution
 

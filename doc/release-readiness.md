@@ -15,6 +15,7 @@ Removing or renaming fields, output paths, commands, or preset IDs requires a ma
 
 | Target | Files |
 | --- | --- |
+| Codex and Copilot skills | `.agents/skills/<name>/SKILL.md` |
 | Codex | `AGENTS.md`; `.codex/config.toml` for MCP |
 | GitHub Copilot | `.github/copilot-instructions.md`; `.vscode/mcp.json` for MCP |
 | Claude Code | `.claude/CLAUDE.md`, `.claude/skills/<name>/SKILL.md`, `.claude/agents/<name>.md`, local settings; `.mcp.json` for MCP |

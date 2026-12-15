@@ -9,10 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _No unreleased changes._
 
-## [3.0.0] - 2026-09-04
+## [3.0.0] - 2026-12-15
 
 ### Added
 
+- Portable Agent Skills for Codex and GitHub Copilot under `.agents/skills`, with matching Claude Code skills. Each skill includes task-specific steps and deliverables for the selected project type.
 - Native, host-specific MCP output for Claude Code (`.mcp.json`), Codex (`.codex/config.toml`), Cursor (`.cursor/mcp.json`), and GitHub Copilot/VS Code (`.vscode/mcp.json`).
 - Verified MCP preset provenance with primary source URLs, verification dates, and explicit `stdio` or HTTP transports.
 - Language- and framework-aware instruction rendering across all seven languages and eighteen frameworks.
@@ -30,6 +31,8 @@ _No unreleased changes._
 
 ### Fixed
 
+- Explicit `init --yes --setup-mode skills`, `agents` and `full` now turn on the requested outputs.
+- Codex import distinguishes the Vitest test runner from Vite.
 - Generated ownership comments now preserve YAML frontmatter as the first document block.
 - Import recognizes current Claude, Cursor, Windsurf, and host-specific MCP files while retaining explicit legacy warnings.
 - Doctor validates the actual schema for every generated MCP host file.
@@ -38,6 +41,7 @@ _No unreleased changes._
 
 ### Breaking Changes
 
+- The Node.js requirement now matches the prompt library (`^20.17.0 || ^22.13.0 || >=23.5.0`).
 - Claude instructions moved from `.claude/README.md` to `.claude/CLAUDE.md`.
 - Claude skills moved from `.claude/skills/<name>.md` to `.claude/skills/<name>/SKILL.md`.
 - `.mcp.local.json` was removed in favor of each host's native project configuration.
@@ -47,7 +51,7 @@ _No unreleased changes._
 
 - Run `agenv import`, review `agenv diff --explain`, and then run `agenv generate`.
 - Legacy files are not deleted automatically; remove them manually after confirming the native replacement works in each tool.
-- Repository milestones 2.3.0 through 2.7.0 were not published to npm; 3.0.0 is the next registry release after 2.2.0.
+- Repository milestones 2.3.0 through 2.7.0 were not published to npm; 3.0.0 follows 2.2.0 on npm.
 
 ## [2.7.0] - 2026-03-31
 
